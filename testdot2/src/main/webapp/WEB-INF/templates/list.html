@@ -1,0 +1,30 @@
+<form action="/department/list" method="get">
+    <input type="text" name="search" placeholder="Tìm tên hoặc mã...">
+    <button type="submit">Tìm kiếm</button>
+</form>
+
+<table border="1">
+    <thead>
+    <tr>
+        <th>STT</th>
+        <th>Tên phòng</th>
+        <th>Mã phòng</th>
+        <th>Thao tác</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="dept, iter : ${items}">
+        <td th:text="${iter.count}"></td>
+        <td th:text="${dept.departmentName}"></td>
+        <td th:text="${dept.departmentCode}"></td>
+        <td>
+            <a th:href="@{'/department/edit/' + ${dept.id}}">Sửa</a>
+            <a th:href="@{'/department/delete/' + ${dept.id}}"
+               onclick="return confirm('Xóa không?')">Xóa</a>
+        </td>
+    </tr>
+    <tr th:if="${#lists.isEmpty(items)}">
+        <td colspan="7">Chưa có phòng ban nào.</td>
+    </tr>
+    </tbody>
+</table>

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Thông tin Phòng ban</title>
+    <style>.error { color: red; }</style>
+</head>
+<body>
+<h2 th:text="${department.id == null ? 'Thêm mới phòng ban' : 'Cập nhật phòng ban'}"></h2>
+
+<form th:action="@{/department/save}" th:object="${department}" method="post">
+    <input type="hidden" th:field="*{id}" />
+
+    <div>
+        <label>Tên phòng ban:</label>
+        <input type="text" th:field="*{departmentName}" />
+        <span class="error" th:if="${#fields.hasErrors('departmentName')}" th:errors="*{departmentName}"></span>
+    </div>
+
+    <div>
+        <label>Mã phòng ban:</label>
+        <input type="text" th:field="*{departmentCode}" th:readonly="${department.id != null}" />
+        <span class="error" th:if="${#fields.hasErrors('departmentCode')}" th:errors="*{departmentCode}"></span>
+    </div>
+
+    <div>
+        <label>Trưởng phòng:</label>
+        <input type="text" th:field="*{managerName}" />
+        <span class="error" th:if="${#fields.hasErrors('managerName')}" th:errors="*{managerName}"></span>
+    </div>
+
+    <div>
+        <label>Số lượng nhân viên:</label>
+        <input type="number" th:field="*{employeeCount}" />
+        <span class="error" th:if="${#fields.hasErrors('employeeCount')}" th:errors="*{employeeCount}"></span>
+    </div>
+
+    <div>
+        <label>Ngân sách (VNĐ):</label>
+        <input type="number" th:field="*{budget}" />
+        <span class="error" th:if="${#fields.hasErrors('budget')}" th:errors="*{budget}"></span>
+    </div>
+
+    <div>
+        <label>Mô tả:</label>
+        <textarea th:field="*{description}"></textarea>
+    </div>
+
+    <button type="submit">Lưu</button>
+    <a th:href="@{/department/list}">Hủy</a>
+</form>
+</body>
+</html>
